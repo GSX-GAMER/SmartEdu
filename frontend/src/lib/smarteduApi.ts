@@ -114,12 +114,18 @@ export async function apiRequest<T>(
       const reason = String((json.data as Record<string, unknown>).reason);
       throw new SmartEduApiError(response.status, 'VERIFICATION_REJECTED', reason, json.data);
     }
+    const isHtmlOrEmptyStatic404 =
+      response.status === 404 && !json.error?.code;
     throw new SmartEduApiError(
       response.status,
-      json.error?.code ?? 'REQUEST_FAILED',
+      isHtmlOrEmptyStatic404 ? 'BACKEND_UNREACHABLE' : (json.error?.code ?? 'REQUEST_FAILED'),
       json.error?.message ?? `Request failed (${response.status})`,
       json.error?.details,
     );
+  }
+
+  if (json.data === undefined) {
+    throw new SmartEduApiError(503, 'BACKEND_UNREACHABLE', 'Backend API is not available in static hosting mode');
   }
 
   return json.data as T;

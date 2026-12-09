@@ -218,6 +218,13 @@ function getMondayOfCurrentWeek(): Date {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
 }
 
+function isBackendUnavailable(err: unknown): boolean {
+  if (err instanceof SmartEduApiError) {
+    return err.code === 'BACKEND_UNREACHABLE' || err.status >= 502;
+  }
+  return true; // Network / TypeError: Failed to fetch
+}
+
 function toIsoLocalDate(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -938,6 +945,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         showToast(`Signed in as ${res.user.fullName}`);
         return true;
       } catch (err) {
+        if (isBackendUnavailable(err)) {
+          const lower = identifier.trim().toLowerCase();
+          const role: UserRole =
+            lower.includes('admin') || lower.startsWith('adm')
+              ? 'ADMIN'
+              : lower.includes('prof') || lower.includes('teacher') || lower.startsWith('tch')
+                ? 'TEACHER'
+                : 'STUDENT';
+          const name =
+            role === 'ADMIN'
+              ? 'Dr. Kavita Rao'
+              : role === 'TEACHER'
+                ? 'Dr. Priya Sharma'
+                : 'Aarav Verma';
+          setIsAuthenticated(true);
+          setBackendConnected(false);
+          setActiveSession({
+            sessionId: 'demo-session',
+            offeringId: 'demo-offering',
+            subjectCode: 'CS501',
+            subjectName: 'Data Structures & Algorithms',
+            teacherName: 'Dr. Priya Sharma',
+            room: 'CS-101',
+            startedAt: new Date().toISOString(),
+            alreadyMarked: false,
+            myRecordStatus: null,
+            myMarkedAt: null,
+            demoSessionCode: '482910',
+            policy: {
+              requirePrimaryDevice: false,
+              enableGeoSignals: false,
+              enableIpLock: false,
+              campusRadiusMeters: 500,
+            },
+            networkStatus: { observedIp: 'Campus Demo', ipAllowed: true },
+          });
+          setState((prev) => ({
+            ...prev,
+            userRole: role,
+            student: {
+              ...prev.student,
+              name,
+              firstName: name.split(' ')[0],
+              email: lower.includes('@') ? lower : prev.student.email,
+              studentId:
+                role === 'ADMIN' ? 'ADM001' : role === 'TEACHER' ? 'TCH001' : 'CSE2024001',
+            },
+          }));
+          const landing: ScreenId =
+            role === 'ADMIN'
+              ? 'admin-dashboard'
+              : role === 'TEACHER'
+                ? 'teacher-dashboard'
+                : 'home';
+          navigate(landing);
+          showToast(`Signed in as ${name} (GitHub Pages Demo Mode)`);
+          return true;
+        }
         const msg =
           err instanceof SmartEduApiError
             ? err.message
@@ -983,6 +1048,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         showToast(`Account created! Welcome, ${res.user.fullName}`);
         return true;
       } catch (err) {
+        if (isBackendUnavailable(err)) {
+          setIsAuthenticated(true);
+          setBackendConnected(false);
+          setState((prev) => ({
+            ...prev,
+            userRole: input.role,
+            student: {
+              ...prev.student,
+              name: input.fullName,
+              firstName: input.fullName.split(' ')[0] || input.fullName,
+              email: input.email,
+              studentId: input.rollOrEmployeeId.toUpperCase(),
+            },
+          }));
+          const landing: ScreenId =
+            input.role === 'ADMIN'
+              ? 'admin-dashboard'
+              : input.role === 'TEACHER'
+                ? 'teacher-dashboard'
+                : 'home';
+          navigate(landing);
+          showToast(`Account created for ${input.fullName} (Demo Mode)`);
+          return true;
+        }
         const msg =
           err instanceof SmartEduApiError
             ? err.message
@@ -1119,6 +1208,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           alreadyMarked: res.alreadyMarked,
         };
       } catch (err) {
+        if (isBackendUnavailable(err)) {
+          setState((prev) => ({
+            ...prev,
+            qrVerified: true,
+            subjects: prev.subjects.map((s, idx) =>
+              idx === 0 ? { ...s, attended: s.attended + 1, total: s.total + 1 } : s,
+            ),
+            attendanceLogs: [
+              {
+                id: `demo-log-${Date.now()}`,
+                subject: activeSession?.subjectName ?? 'Data Structures & Algorithms',
+                dateTimeMeta: `${formatShortDateTime(new Date().toISOString())} · QR Verify`,
+                status: 'Present',
+              },
+              ...prev.attendanceLogs,
+            ],
+          }));
+          showToast('Attendance verified (Demo Mode)');
+          return { ok: true, outcome: 'ACCEPTED', status: 'PRESENT', reason: 'Verified in Demo Mode' };
+        }
         const reason =
           err instanceof SmartEduApiError ? err.message : 'Attendance verification failed';
         showToast(reason);
@@ -1174,6 +1283,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await refreshFromBackend();
         showToast('Private reminder saved to your calendar');
       } catch (err) {
+        if (isBackendUnavailable(err)) {
+          const weekday = WEEKDAY_NAMES[eventDate.getDay()];
+          const monthShort = eventDate.toLocaleString('en-US', { month: 'short' });
+          setState((prev) => {
+            const existing = prev.calendarEvents[day] ?? {
+              label: `${weekday}, ${monthShort} ${day}`,
+              dotTone: 'accent' as const,
+              items: [],
+            };
+            return {
+              ...prev,
+              calendarEvents: {
+                ...prev.calendarEvents,
+                [day]: {
+                  ...existing,
+                  items: [
+                    ...existing.items,
+                    { ...item, id: `local-cal-${Date.now()}`, source: 'PERSONAL' },
+                  ],
+                },
+              },
+            };
+          });
+          showToast('Private reminder saved (Demo Mode)');
+          return;
+        }
         const msg = err instanceof SmartEduApiError ? err.message : 'Failed to save reminder';
         showToast(msg);
       }
@@ -1188,6 +1323,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await refreshFromBackend();
         showToast('Personal reminder deleted');
       } catch (err) {
+        if (isBackendUnavailable(err)) {
+          setState((prev) => {
+            const nextEvents: Record<number, CalendarDayEntry> = {};
+            for (const [k, entry] of Object.entries(prev.calendarEvents)) {
+              const filtered = entry.items.filter((i) => i.id !== eventId);
+              if (filtered.length > 0) {
+                nextEvents[Number(k)] = { ...entry, items: filtered };
+              }
+            }
+            return { ...prev, calendarEvents: nextEvents };
+          });
+          showToast('Personal reminder deleted');
+          return;
+        }
         showToast(err instanceof SmartEduApiError ? err.message : 'Could not delete reminder');
       }
     },
@@ -1210,6 +1359,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         showToast(`Submitted ${file.name}`);
         return true;
       } catch (err) {
+        if (isBackendUnavailable(err)) {
+          setState((prev) => ({
+            ...prev,
+            assignments: prev.assignments.map((a) =>
+              a.id === assignmentId
+                ? {
+                    ...a,
+                    status: 'submitted',
+                    badgeText: 'Submitted',
+                    badgeTone: 'accent',
+                    details: file.name,
+                    submittedFileName: file.name,
+                    dueText: 'Turned in just now',
+                    isUrgent: false,
+                  }
+                : a,
+            ),
+          }));
+          showToast(`Submitted ${file.name} (Demo Mode)`);
+          return true;
+        }
         const msg = err instanceof SmartEduApiError ? err.message : 'File upload failed';
         showToast(msg);
         return false;
