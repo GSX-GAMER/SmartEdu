@@ -1,0 +1,406 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // SQLite works out-of-the-box on Windows without extra setup.
+  // To switch to PostgreSQL later, change provider to "postgresql" and update DATABASE_URL.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id       String    @id @default(uuid())
+  code     String    @unique
+  name     String
+  courses  Course[]
+  subjects Subject[]
+  users    User[]
+}
+
+model Course {
+  id           String     @id @default(uuid())
+  departmentId String
+  code         String     @unique
+  name         String
+  department   Department @relation(fields: [departmentId], references: [id])
+  semesters    Semester[]
+}
+
+model Semester {
+  id           String       @id @default(uuid())
+  courseId     String
+  number       Int
+  academicYear String
+  isCurrent    Boolean      @default(false)
+  course       Course       @relation(fields: [courseId], references: [id])
+  classGroups  ClassGroup[]
+  subjects     Subject[]
+
+  @@unique([courseId, number, academicYear])
+}
+
+model ClassGroup {
+  id              String           @id @default(uuid())
+  semesterId      String
+  name            String
+  semester        Semester         @relation(fields: [semesterId], references: [id])
+  offerings       CourseOffering[]
+  students        User[]           @relation("StudentClassGroup")
+  studyResources  StudyResource[]
+
+  @@unique([semesterId, name])
+}
+
+model Subject {
+  id             String           @id @default(uuid())
+  departmentId   String
+  semesterId     String
+  code           String           @unique
+  name           String
+  credits        Int              @default(3)
+  department     Department       @relation(fields: [departmentId], references: [id])
+  semester       Semester         @relation(fields: [semesterId], references: [id])
+  offerings      CourseOffering[]
+  studyResources StudyResource[]
+}
+
+model User {
+  id                     String                  @id @default(uuid())
+  email                  String                  @unique
+  rollOrEmployeeId       String                  @unique
+  fullName               String
+  passwordHash           String
+  // STUDENT | TEACHER | ADMIN
+  role                   String
+  departmentId           String?
+  classGroupId           String?
+  preferencesJson        String                  @default("{\"faceIdLogin\":true,\"fingerprintLogin\":true,\"classReminders\":true,\"attendanceAlerts\":true,\"assignmentDeadlines\":true}")
+  isActive               Boolean                 @default(true)
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+
+  department             Department?             @relation(fields: [departmentId], references: [id])
+  classGroup             ClassGroup?             @relation("StudentClassGroup", fields: [classGroupId], references: [id])
+  refreshTokens          RefreshToken[]
+  deviceCredentials      DeviceCredential[]
+  deviceRecoveryRequests DeviceRecoveryRequest[] @relation("RecoveryUser")
+  reviewedRecoveries     DeviceRecoveryRequest[] @relation("RecoveryReviewer")
+  taughtOfferings        CourseOffering[]        @relation("OfferingTeacher")
+  enrollments            Enrollment[]
+  startedSessions        AttendanceSession[]
+  attendanceRecords      AttendanceRecord[]      @relation("StudentAttendance")
+  correctedRecords       AttendanceRecord[]      @relation("CorrectedByTeacher")
+  substituteExceptions   TimetableException[]    @relation("SubstituteTeacher")
+  updatedExceptions      TimetableException[]    @relation("ExceptionUpdatedBy")
+  institutionalEvents    InstitutionalEvent[]
+  personalEvents         PersonalEvent[]
+  createdAssignments     Assignment[]
+  submissions            AssignmentSubmission[]
+  uploadedResources      StudyResource[]
+  resourceReports        ResourceReport[]
+  notifications          Notification[]
+  auditLogs              AuditLog[]
+}
+
+model RefreshToken {
+  id          String    @id @default(uuid())
+  userId      String
+  tokenHash   String    @unique
+  deviceLabel String?
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model DeviceCredential {
+  id           String    @id @default(uuid())
+  userId       String
+  credentialId String    @unique
+  publicKey    String
+  counter      Int       @default(0)
+  deviceName   String
+  // ACTIVE | REVOKED
+  status       String    @default("ACTIVE")
+  registeredAt DateTime  @default(now())
+  revokedAt    DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+model DeviceRecoveryRequest {
+  id           String    @id @default(uuid())
+  userId       String
+  reason       String
+  // PENDING | APPROVED | REJECTED
+  status       String    @default("PENDING")
+  reviewedById String?
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  user         User      @relation("RecoveryUser", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy   User?     @relation("RecoveryReviewer", fields: [reviewedById], references: [id])
+}
+
+model CourseOffering {
+  id                 String              @id @default(uuid())
+  subjectId          String
+  classGroupId       String
+  teacherId          String
+  academicYear       String
+  subject            Subject             @relation(fields: [subjectId], references: [id])
+  classGroup         ClassGroup          @relation(fields: [classGroupId], references: [id])
+  teacher            User                @relation("OfferingTeacher", fields: [teacherId], references: [id])
+  enrollments        Enrollment[]
+  attendanceSessions AttendanceSession[]
+  timetableSlots     TimetableSlot[]
+  assignments        Assignment[]
+
+  @@unique([subjectId, classGroupId, academicYear])
+  @@index([teacherId])
+}
+
+model Enrollment {
+  id         String         @id @default(uuid())
+  studentId  String
+  offeringId String
+  enrolledAt DateTime       @default(now())
+  student    User           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  offering   CourseOffering @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, offeringId])
+  @@index([offeringId])
+}
+
+model AttendanceSession {
+  id                 String             @id @default(uuid())
+  offeringId         String
+  teacherId          String
+  // OPEN | CLOSED | CANCELLED
+  status             String             @default("OPEN")
+  shortCode          String?
+  startedAt          DateTime           @default(now())
+  closedAt           DateTime?
+  qrTtlSeconds       Int                @default(30)
+  lateAfterMinutes   Int?
+  policySnapshotJson String             @default("{}")
+  offering           CourseOffering     @relation(fields: [offeringId], references: [id])
+  teacher            User               @relation(fields: [teacherId], references: [id])
+  records            AttendanceRecord[]
+
+  @@index([offeringId, status])
+  @@index([shortCode, status])
+}
+
+model AttendanceRecord {
+  id                 String            @id @default(uuid())
+  sessionId          String
+  studentId          String
+  // PRESENT | LATE | ABSENT | PENDING_REVIEW | CORRECTED | REJECTED | UNABLE_TO_VERIFY
+  status             String
+  markedAt           DateTime          @default(now())
+  decisionReason     String?
+  // QR_BASIC | QR_PASSKEY | MANUAL
+  verificationMethod String            @default("QR_BASIC")
+  signalsJson        String            @default("{}")
+  riskFlagsJson      String            @default("[]")
+  correctedById      String?
+  correctionReason   String?
+  session            AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student            User              @relation("StudentAttendance", fields: [studentId], references: [id], onDelete: Cascade)
+  correctedBy        User?             @relation("CorrectedByTeacher", fields: [correctedById], references: [id])
+
+  @@unique([sessionId, studentId])
+  @@index([studentId])
+}
+
+model TimetableSlot {
+  id         String               @id @default(uuid())
+  offeringId String
+  // 1 = Monday ... 7 = Sunday
+  dayOfWeek  Int
+  // "HH:mm" 24-hour format
+  startTime  String
+  endTime    String
+  room       String
+  offering   CourseOffering       @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  exceptions TimetableException[]
+
+  @@index([offeringId, dayOfWeek])
+}
+
+model TimetableException {
+  id                  String        @id @default(uuid())
+  slotId              String
+  // "YYYY-MM-DD"
+  effectiveDate       String
+  // SUBSTITUTION | ROOM_CHANGE | RESCHEDULED | CANCELLED
+  exceptionType       String
+  substituteTeacherId String?
+  newRoom             String?
+  newStartTime        String?
+  newEndTime          String?
+  reason              String
+  updatedById         String
+  updatedAt           DateTime      @default(now())
+  slot                TimetableSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  substituteTeacher   User?         @relation("SubstituteTeacher", fields: [substituteTeacherId], references: [id])
+  updatedBy           User          @relation("ExceptionUpdatedBy", fields: [updatedById], references: [id])
+
+  @@unique([slotId, effectiveDate])
+  @@index([effectiveDate])
+}
+
+model InstitutionalEvent {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  // EXAM | HOLIDAY | EVENT | DEADLINE | ANNOUNCEMENT
+  eventType   String
+  startsAt    DateTime
+  endsAt      DateTime?
+  // COLLEGE | DEPARTMENT | SEMESTER | CLASS_GROUP
+  scopeType   String   @default("COLLEGE")
+  scopeId     String?
+  createdById String
+  createdAt   DateTime @default(now())
+  createdBy   User     @relation(fields: [createdById], references: [id])
+
+  @@index([startsAt])
+}
+
+model PersonalEvent {
+  id                    String    @id @default(uuid())
+  ownerUserId           String
+  title                 String
+  notes                 String?
+  startsAt              DateTime
+  endsAt                DateTime?
+  reminderMinutesBefore Int?
+  isPrivate             Boolean   @default(true)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  owner                 User      @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, startsAt])
+}
+
+model Assignment {
+  id                   String                 @id @default(uuid())
+  offeringId           String
+  teacherId            String
+  title                String
+  instructions         String
+  attachmentKey        String?
+  attachmentName       String?
+  issuedAt             DateTime               @default(now())
+  dueAt                DateTime
+  allowedMimeTypesJson String                 @default("[\"application/pdf\",\"image/png\",\"image/jpeg\",\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\"]")
+  maxFileSizeMb        Int                    @default(15)
+  allowResubmission    Boolean                @default(true)
+  createdAt            DateTime               @default(now())
+  offering             CourseOffering         @relation(fields: [offeringId], references: [id], onDelete: Cascade)
+  teacher              User                   @relation(fields: [teacherId], references: [id])
+  submissions          AssignmentSubmission[]
+
+  @@index([offeringId, dueAt])
+}
+
+model AssignmentSubmission {
+  id               String     @id @default(uuid())
+  assignmentId     String
+  studentId        String
+  fileKey          String
+  originalFilename String
+  mimeType         String
+  fileSizeBytes    Int
+  // SUBMITTED | LATE
+  status           String
+  submittedAt      DateTime   @default(now())
+  reviewedAt       DateTime?
+  feedback         String?
+  grade            String?
+  assignment       Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student          User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, studentId])
+  @@index([assignmentId])
+}
+
+model StudyResource {
+  id               String           @id @default(uuid())
+  // TEACHER_NOTE | PYQ | STUDENT_SHARED_NOTE | DAILY_CLASS_NOTE
+  category         String
+  title            String
+  description      String?
+  subjectId        String
+  semesterNumber   Int
+  classGroupId     String?
+  academicYear     String?
+  // "YYYY-MM-DD" for DAILY_CLASS_NOTE
+  lectureDate      String?
+  topicTag         String?
+  fileKey          String
+  originalFilename String
+  mimeType         String
+  fileSizeBytes    Int
+  uploadedById     String
+  // APPROVED | PENDING | REJECTED | FLAGGED
+  moderationStatus String           @default("APPROVED")
+  createdAt        DateTime         @default(now())
+  subject          Subject          @relation(fields: [subjectId], references: [id])
+  classGroup       ClassGroup?      @relation(fields: [classGroupId], references: [id])
+  uploadedBy       User             @relation(fields: [uploadedById], references: [id])
+  reports          ResourceReport[]
+
+  @@index([category, subjectId])
+  @@index([lectureDate])
+}
+
+model ResourceReport {
+  id           String        @id @default(uuid())
+  resourceId   String
+  reportedById String
+  reason       String
+  // OPEN | RESOLVED | DISMISSED
+  status       String        @default("OPEN")
+  createdAt    DateTime      @default(now())
+  resource     StudyResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  reportedBy   User          @relation(fields: [reportedById], references: [id])
+}
+
+model Notification {
+  id           String    @id @default(uuid())
+  userId       String
+  // TIMETABLE_SUBSTITUTION | ASSIGNMENT_CREATED | SUBMISSION_CONFIRMED | LOW_ATTENDANCE_ALERT | ATTENDANCE_CORRECTION | EVENT_ANNOUNCED | STUDY_RESOURCE_ADDED
+  type         String
+  title        String
+  body         String
+  metadataJson String    @default("{}")
+  readAt       DateTime?
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String
+  actorRole  String
+  action     String
+  entityType String
+  entityId   String
+  beforeJson String?
+  afterJson  String?
+  reason     String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+  actor      User     @relation(fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

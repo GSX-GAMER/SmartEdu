@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Student Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface px-page-margin py-xl flex flex-col justify-between gap-lg relative">
+
+    <!-- Brand Header -->
+    <header class="pt-md flex flex-col items-center gap-sm text-center">
+      <div class="w-14 h-14 rounded-md bg-primary flex items-center justify-center shadow-sm">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M6 11V16.5C6 18.5 8.7 20 12 20C15.3 20 18 18.5 18 16.5V11" stroke="#20BCEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-headline text-headline-md tracking-tight text-on-surface" data-design-text-token="headline-md">
+          SMARTEDU
+        </span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Smart College Education Platform
+        </span>
+      </div>
+    </header>
+
+    <!-- Centered Sign-In Card -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- COMPONENT: card-elevated -->
+      <section aria-labelledby="login-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-md bg-surface-container border border-outline-variant shadow-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 id="login-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Welcome back
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Sign in with your campus credentials to continue.
+          </p>
+        </div>
+
+        <form onsubmit="handleSignIn(event)" class="flex flex-col gap-md">
+          <!-- Campus Email -->
+          <div class="flex flex-col gap-xs">
+            <label for="campus-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Campus Email or Roll No.
+            </label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="campus-email" type="email" value="rahul.verma@smartedu.edu.in" placeholder="name@smartedu.edu.in" required class="w-full min-h-[44px] pl-10 pr-md py-sm rounded-sm bg-surface-container-high border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+            </div>
+          </div>
+
+          <!-- Password with Reveal Toggle -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="campus-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                Password
+              </label>
+              <a href="../forgot-password/ForgotPassword.html" class="font-label text-label-sm text-accent hover:text-on-accent-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+                <span data-design-text-token="label-sm">Forgot password?</span>
+              </a>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="campus-password" type="password" value="••••••••••••" placeholder="Enter your password" required class="w-full min-h-[44px] pl-10 pr-12 py-sm rounded-sm bg-surface-container-high border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <button type="button" id="toggle-password-btn" aria-label="Show password" onclick="togglePassword()" class="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <i id="eye-icon" data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Sign In -->
+          <!-- COMPONENT: button-primary -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-lg">Sign In</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-sm">
+          <div class="h-px flex-1 bg-outline-variant"></div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">or</span>
+          <div class="h-px flex-1 bg-outline-variant"></div>
+        </div>
+
+        <!-- Campus SSO Alternative -->
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[44px] px-md py-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-sm transition-colors duration-state-change hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="shield-check" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Continue with Campus SSO</span>
+        </a>
+
+        <!-- Biometric Verification Options -->
+        <div class="grid grid-cols-2 gap-sm">
+          <a href="../biometric-verification/BiometricVerification.html?method=face" class="min-h-[44px] px-sm py-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="scan-face" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Face ID</span>
+          </a>
+          <a href="../biometric-verification/BiometricVerification.html?method=fingerprint" class="min-h-[44px] px-sm py-sm rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="fingerprint" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Fingerprint</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Help Link -->
+    <footer class="text-center pb-sm">
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Trouble signing in?
+        <button type="button" onclick="showToast(&#39;Campus IT Desk: it-support@smartedu.edu.in&#39;)" class="font-label text-label-sm text-accent hover:text-on-accent-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <span data-design-text-token="label-sm">Contact IT Desk</span>
+        </button>
+      </p>
+    </footer>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('campus-password');
+      const btn = document.getElementById('toggle-password-btn');
+      if (!input || !btn) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      window.location.href = '../student-home-dashboard/StudentHomeDashboard.html';
+    }
+  </script>
+
+
+</body></html>

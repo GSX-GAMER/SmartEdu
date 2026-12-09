@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Study Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-md pb-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Study Hub
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Notes, Slides &amp; Past Papers
+          </p>
+        </div>
+      </div>
+
+      <a href="../assignments-tracker/AssignmentsTracker.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open Assignments Tracker" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-accent transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <i data-lucide="clipboard-check" class="w-5 h-5" aria-hidden="true"></i>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-sm flex flex-col gap-md pb-lg">
+
+      <!-- 1. Search Input -->
+      <section aria-label="Search study materials">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <label for="study-search" class="sr-only">Search study materials</label>
+          <input id="study-search" type="search" oninput="searchMaterials(this.value)" placeholder="Search notes, slides, or PYQs..." class="w-full min-h-[44px] pl-10 pr-md py-sm rounded-md bg-surface-container border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+        </div>
+      </section>
+
+      <!-- 2. Assignments Shortcut Banner -->
+      <section aria-label="Pending assignments shortcut">
+        <a href="../assignments-tracker/AssignmentsTracker.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-md rounded-md bg-surface-container border border-primary/40 flex items-center justify-between gap-sm transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <div class="flex items-center gap-sm min-w-0">
+            <div class="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-check" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="block font-label text-label-lg text-on-surface" data-design-text-token="label-lg">2 Pending Assignments</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">DBMS Lab #4 due Dec 10</span>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-accent shrink-0" aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <!-- 3. Subject Filter Pills -->
+      <section aria-labelledby="materials-heading" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="materials-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Course Materials
+          </h2>
+          <span id="material-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            4 Files
+          </span>
+        </div>
+
+        <div role="tablist" aria-label="Filter by subject" class="flex items-center gap-xs overflow-x-auto pb-xs">
+          <button type="button" role="tab" aria-selected="true" onclick="filterSubject(this, &#39;all&#39;)" class="subject-tab min-h-[36px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-sm">All</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterSubject(this, &#39;CS-301&#39;)" class="subject-tab min-h-[36px] px-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-sm">CS-301</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterSubject(this, &#39;CS-302&#39;)" class="subject-tab min-h-[36px] px-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-sm">CS-302</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterSubject(this, &#39;CS-303&#39;)" class="subject-tab min-h-[36px] px-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-sm">CS-303</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterSubject(this, &#39;CS-304&#39;)" class="subject-tab min-h-[36px] px-md rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-sm">CS-304</span>
+          </button>
+        </div>
+
+        <!-- Resource Cards -->
+        <div class="flex flex-col gap-sm">
+
+          <!-- Resource 1 -->
+          <article data-subject="CS-301" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="material-card p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-start gap-sm min-w-0">
+              <div class="w-10 h-10 rounded-sm bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">CS-301 · Lecture Slides</span>
+                <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Trees, Heaps &amp; Graph Traversals
+                </h3>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  PDF · 4.2 MB · Updated Dec 6
+                </span>
+              </div>
+            </div>
+            <button type="button" aria-label="Open Trees, Heaps and Graph Traversals PDF" onclick="showToast(&#39;Opening Trees_Heaps_Slides.pdf&#39;)" class="w-10 h-10 rounded-full bg-surface-container-high text-accent flex items-center justify-center shrink-0 hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <!-- Resource 2 -->
+          <article data-subject="CS-304" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="material-card p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-start gap-sm min-w-0">
+              <div class="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">CS-304 · Exam Prep</span>
+                <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Mid-Sem Question Bank (2022–25)
+                </h3>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  PDF · 3.5 MB · Solved PYQs
+                </span>
+              </div>
+            </div>
+            <button type="button" aria-label="Open Computer Networks Mid-Sem Question Bank" onclick="showToast(&#39;Opening CN_MidSem_PYQs.pdf&#39;)" class="w-10 h-10 rounded-full bg-surface-container-high text-accent flex items-center justify-center shrink-0 hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <!-- Resource 3 -->
+          <article data-subject="CS-302" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="material-card p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-start gap-sm min-w-0">
+              <div class="w-10 h-10 rounded-sm bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">CS-302 · Unit 3 Notes</span>
+                <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Deadlocks &amp; Virtual Memory
+                </h3>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  PDF · 2.8 MB · Updated Dec 5
+                </span>
+              </div>
+            </div>
+            <button type="button" aria-label="Open Deadlocks and Virtual Memory Notes" onclick="showToast(&#39;Opening OS_Unit3_Notes.pdf&#39;)" class="w-10 h-10 rounded-full bg-surface-container-high text-accent flex items-center justify-center shrink-0 hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <!-- Resource 4 -->
+          <article data-subject="CS-303" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="material-card p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-start gap-sm min-w-0">
+              <div class="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <i data-lucide="database" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0 flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">CS-303 · Lab Reference</span>
+                <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Normalization &amp; SQL Views Guide
+                </h3>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  PDF · 1.9 MB · For Lab #4
+                </span>
+              </div>
+            </div>
+            <button type="button" aria-label="Open Normalization and SQL Views Guide" onclick="showToast(&#39;Opening DBMS_SQL_Guide.pdf&#39;)" class="w-10 h-10 rounded-full bg-surface-container-high text-accent flex items-center justify-center shrink-0 hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+    <!-- Bottom Navigation Bar (Study Active) -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 w-full z-30 bg-surface-container border-t border-outline-variant px-sm py-xs mt-auto">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../student-home-dashboard/StudentHomeDashboard.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance-details/AttendanceDetails.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="../academic-calendar/AcademicCalendar.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#study" aria-current="page" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile-settings/ProfileSettings.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    let activeSubject = 'all';
+    let searchQuery = '';
+
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function applyFilters() {
+      let visibleCount = 0;
+      document.querySelectorAll('.material-card').forEach((card) => {
+        const subjectMatch = activeSubject === 'all' || card.dataset.subject === activeSubject;
+        const textMatch = !searchQuery || card.textContent.toLowerCase().includes(searchQuery);
+        if (subjectMatch && textMatch) {
+          card.classList.remove('hidden');
+          visibleCount += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      const countEl = document.getElementById('material-count');
+      if (countEl) {
+        countEl.textContent = visibleCount + (visibleCount === 1 ? ' File' : ' Files');
+      }
+    }
+
+    function filterSubject(tabEl, subject) {
+      activeSubject = subject;
+      document.querySelectorAll('.subject-tab').forEach((tab) => {
+        tab.classList.remove('bg-primary', 'text-on-primary');
+        tab.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      tabEl.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      tabEl.classList.add('bg-primary', 'text-on-primary');
+      tabEl.setAttribute('aria-selected', 'true');
+      applyFilters();
+    }
+
+    function searchMaterials(value) {
+      searchQuery = (value || '').trim().toLowerCase();
+      applyFilters();
+    }
+  </script>
+
+
+</body></html>

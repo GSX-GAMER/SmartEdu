@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Student Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-md pb-sm flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <!-- SmartEdu Logo -->
+        <a href="#home" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <div class="w-9 h-9 rounded-sm bg-primary flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M6 11V16.5C6 18.5 8.7 20 12 20C15.3 20 18 18.5 18 16.5V11" stroke="#20BCEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg tracking-tight text-on-surface" data-design-text-token="title-lg">SMARTEDU</span>
+        </a>
+
+        <!-- Notification Bell & Avatar -->
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-icon -->
+          <a href="../notifications/Notifications.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Notifications, 2 unread" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute top-2.5 right-2.5 inline-block w-2.5 h-2.5 rounded-full bg-accent ring-2 ring-surface-container"></span>
+          </a>
+
+          <a href="../profile-settings/ProfileSettings.html" aria-label="Rahul&#39;s Profile" class="w-11 h-11 rounded-full overflow-hidden border-2 border-outline-variant bg-surface-container shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSDon_W-SGHZ-yj00jdbCY0Z9lQaSNOFRcQtGi8sdQv_7HWGBCJq6sik3-uYw3qIrLpmDp-tOiO7KVqLqcneuBved4Ia4a529mpH6YdicLUAkwZ1_zTukAEHHxoh_NKY0lLba7Nc6vxAiqW4nJn4ud99dRehP99JR9ECN31ipS4pVzHAMdolgPh7KWPcEKBsTdZFhdn-FvhZU8en2A3ELsy7-Wlhxquwactuu3EVRLocVtdwom" alt="Rahul" class="w-full h-full object-cover" data-stitch-original-src="85e0b8b7715e262c===../../images/avatar_rahul.jpg">
+          </a>
+        </div>
+      </div>
+
+      <!-- Personalized Greeting -->
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+          Good Morning, Rahul 👋
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Ready for today&#39;s learning?
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="px-page-margin pt-sm flex flex-col gap-lg">
+
+      <!-- 1. Attendance Overview Card -->
+      <section aria-labelledby="attendance-heading">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-md rounded-lg bg-surface-container border border-outline-variant shadow-sm flex flex-col gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 id="attendance-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Attendance Overview
+            </h2>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">On Track</span>
+            </span>
+          </header>
+
+          <div class="flex items-center gap-md">
+            <!-- Circular Progress Indicator (82%) -->
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center" role="img" aria-label="82 percent overall attendance">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
+                <circle cx="48" cy="48" r="40" fill="none" stroke="#25304B" stroke-width="8"></circle>
+                <circle cx="48" cy="48" r="40" fill="none" stroke="#20BCEB" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="45.24"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">82%</span>
+              </div>
+            </div>
+
+            <!-- Attendance Stats -->
+            <div class="flex-1 grid grid-cols-2 gap-sm">
+              <div class="p-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-xs">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Attended</span>
+                <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">41</span>
+              </div>
+              <div class="p-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-xs">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Classes</span>
+                <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">50</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Minimum required: 75%
+            </span>
+            <a href="../attendance-details/AttendanceDetails.html" class="inline-flex items-center gap-xs min-h-[44px] px-sm -mr-sm rounded font-label text-label-lg text-accent hover:text-on-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg">View Details</span>
+              <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- 2. Quick Actions (QR Scan prominently discoverable) -->
+      <section aria-labelledby="quick-actions-heading" class="flex flex-col gap-sm">
+        <h2 id="quick-actions-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Quick Actions
+        </h2>
+
+        <div class="grid grid-cols-2 gap-sm items-stretch">
+          <!-- Primary Featured Action: Scan Attendance -->
+          <!-- COMPONENT: card-quick-primary -->
+          <a href="../qr-attendance-scanner/QrAttendanceScanner.html" data-component-id="card-quick-primary" data-component-type="card" data-component-variant="primary" class="h-full p-md rounded-md bg-primary text-on-primary flex flex-col items-start justify-between gap-sm text-left transition-colors duration-state-change ease-state-change hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div class="w-10 h-10 rounded-sm bg-on-primary/15 text-on-primary flex items-center justify-center shrink-0">
+              <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="w-full flex flex-col gap-xs">
+              <span class="block font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Scan Attendance</span>
+              <span class="block font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Mark QR presence</span>
+            </div>
+          </a>
+
+          <!-- Study Hub -->
+          <a href="../study-hub/StudyHub.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-md rounded-md bg-surface-container border border-outline-variant flex flex-col items-start justify-between gap-sm text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div class="w-10 h-10 rounded-sm bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="w-full flex flex-col gap-xs">
+              <span class="block font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Study Hub</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Notes &amp; slides</span>
+            </div>
+          </a>
+
+          <!-- Assignments -->
+          <a href="../assignments-tracker/AssignmentsTracker.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-md rounded-md bg-surface-container border border-outline-variant flex flex-col items-start justify-between gap-sm text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div class="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-check" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="w-full flex flex-col gap-xs">
+              <span class="block font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Assignments</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 pending tasks</span>
+            </div>
+          </a>
+
+          <!-- Timetable -->
+          <a href="../weekly-timetable/WeeklyTimetable.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full p-md rounded-md bg-surface-container border border-outline-variant flex flex-col items-start justify-between gap-sm text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-high active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div class="w-10 h-10 rounded-sm bg-surface-container-high text-accent flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-days" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="w-full flex flex-col gap-xs">
+              <span class="block font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Timetable</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full week view</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Today's Classes -->
+      <section aria-labelledby="classes-heading" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="classes-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Today&#39;s Classes
+          </h2>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            Tue, 8 Dec
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <!-- Highlighted Next Upcoming Class -->
+          <article data-component-id="card-elevated-highlighted" data-component-type="card" data-component-variant="highlighted" class="p-md rounded-md bg-surface-container border border-primary shadow-sm flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Up Next</span>
+              </span>
+              <span class="inline-flex items-center gap-xs font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">
+                <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>09:30 AM – 10:30 AM</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                Data Structures &amp; Algorithms
+              </h3>
+              <div class="flex flex-wrap items-center gap-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-xs font-body text-body-sm" data-design-text-token="body-sm">
+                  <i data-lucide="user" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Prof. Ananya Sharma</span>
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm" data-design-text-token="body-sm">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+                  <span>Room CS-304</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Class 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Operating Systems
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Dr. Vikram Mehta · Room CS-201
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">11:15 AM</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">60 min</span>
+            </div>
+          </article>
+
+          <!-- Class 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Database Management Systems
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Prof. Priya Nair · Lab B-104
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">02:00 PM</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">90 min</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Upcoming Events -->
+      <section aria-labelledby="events-heading" class="flex flex-col gap-sm">
+        <h2 id="events-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Upcoming Events
+        </h2>
+
+        <a href="#events" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" onclick="showToast(&#39;Viewing Mid-Semester Exam Schedule&#39;)" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center gap-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <div class="w-12 h-12 rounded-sm bg-primary-container text-on-primary-container flex flex-col items-center justify-center shrink-0">
+            <span class="font-label text-label-sm uppercase leading-none" data-design-text-token="label-sm">Dec</span>
+            <span class="font-headline text-title-lg leading-tight tabular-nums" data-design-text-token="title-lg">14</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Computer Networks Mid-Sem
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+              10:00 AM · Examination Hall B
+            </p>
+          </div>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <!-- 5. Recent Notification Preview -->
+      <section aria-labelledby="notifications-heading" class="flex flex-col gap-sm pb-lg">
+        <h2 id="notifications-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Recent Update
+        </h2>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm">
+          <div class="w-9 h-9 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">DBMS Lab Assignment #4</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">2h ago</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Submission deadline extended to Dec 10, 11:59 PM on Study Hub.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Toast Feedback (hidden by default) -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 w-full z-30 bg-surface-container border-t border-outline-variant px-sm py-xs mt-auto">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" aria-current="page" onclick="setActiveNav(this, &#39;Home&#39;)" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance-details/AttendanceDetails.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="../academic-calendar/AcademicCalendar.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments-tracker/AssignmentsTracker.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile-settings/ProfileSettings.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function setActiveNav(el, label) {
+      document.querySelectorAll('.nav-item').forEach((item) => {
+        item.classList.remove('text-primary');
+        item.classList.add('text-on-surface-variant');
+        item.removeAttribute('aria-current');
+      });
+      el.classList.remove('text-on-surface-variant');
+      el.classList.add('text-primary');
+      el.setAttribute('aria-current', 'page');
+      if (label !== 'Home') {
+        showToast(label + ' tab selected');
+      }
+    }
+  </script>
+
+
+</body></html>

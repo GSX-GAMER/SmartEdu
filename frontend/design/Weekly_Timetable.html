@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Weekly Timetable</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-md pb-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Weekly Timetable
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            Dec 7 – Dec 12 · Semester 5
+          </p>
+        </div>
+      </div>
+
+      <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Jump to Today" onclick="selectDay(document.getElementById(&#39;day-tue&#39;), &#39;tue&#39;)" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-accent transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <i data-lucide="calendar-check" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-sm flex flex-col gap-lg pb-lg">
+
+      <!-- 1. Day Selector Strip (Mon–Sat) -->
+      <section aria-label="Select Day">
+        <div role="tablist" aria-label="Days of the week" class="grid grid-cols-6 gap-xs p-xs rounded-md bg-surface-container border border-outline-variant">
+          <button type="button" id="day-mon" role="tab" aria-selected="false" onclick="selectDay(this, &#39;mon&#39;)" class="day-tab min-h-[52px] rounded-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Mon</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">7</span>
+          </button>
+          <button type="button" id="day-tue" role="tab" aria-selected="true" onclick="selectDay(this, &#39;tue&#39;)" class="day-tab min-h-[52px] rounded-sm flex flex-col items-center justify-center gap-xs bg-primary text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tue</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">8</span>
+          </button>
+          <button type="button" id="day-wed" role="tab" aria-selected="false" onclick="selectDay(this, &#39;wed&#39;)" class="day-tab min-h-[52px] rounded-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Wed</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">9</span>
+          </button>
+          <button type="button" id="day-thu" role="tab" aria-selected="false" onclick="selectDay(this, &#39;thu&#39;)" class="day-tab min-h-[52px] rounded-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Thu</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">10</span>
+          </button>
+          <button type="button" id="day-fri" role="tab" aria-selected="false" onclick="selectDay(this, &#39;fri&#39;)" class="day-tab min-h-[52px] rounded-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Fri</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">11</span>
+          </button>
+          <button type="button" id="day-sat" role="tab" aria-selected="false" onclick="selectDay(this, &#39;sat&#39;)" class="day-tab min-h-[52px] rounded-sm flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Sat</span>
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">12</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Day Schedule List -->
+      <section aria-labelledby="day-schedule-heading" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="day-schedule-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Tuesday, Dec 8
+          </h2>
+          <span id="day-class-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            3 Lectures
+          </span>
+        </div>
+
+        <div id="schedule-container" class="flex flex-col gap-sm">
+          <!-- Lecture 1 (Highlighted Up Next) -->
+          <article data-component-id="card-elevated-highlighted" data-component-type="card" data-component-variant="highlighted" class="p-md rounded-md bg-surface-container border border-primary shadow-sm flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
+                Up Next
+              </span>
+              <span class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">
+                09:30 AM – 10:30 AM
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Data Structures &amp; Algorithms
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                CS-301 · Prof. Ananya Sharma · Room CS-304
+              </p>
+            </div>
+          </article>
+
+          <!-- Lecture 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Operating Systems
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                CS-302 · Dr. Vikram Mehta · Room CS-201
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">11:15 AM</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">60 min</span>
+            </div>
+          </article>
+
+          <!-- Lecture 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Database Management Systems
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                CS-303 · Prof. Priya Nair · Lab B-104
+              </p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">02:00 PM</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">90 min</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Upcoming Exam Reminder -->
+      <section aria-labelledby="exam-heading" class="flex flex-col gap-sm">
+        <h2 id="exam-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Exam Calendar
+        </h2>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center gap-md">
+          <div class="w-12 h-12 rounded-sm bg-primary-container text-on-primary-container flex flex-col items-center justify-center shrink-0">
+            <span class="font-label text-label-sm uppercase leading-none" data-design-text-token="label-sm">Dec</span>
+            <span class="font-headline text-title-lg leading-tight tabular-nums" data-design-text-token="title-lg">14</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Computer Networks Mid-Sem
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+              10:00 AM · Examination Hall B
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Calendar Active) -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 w-full z-30 bg-surface-container border-t border-outline-variant px-sm py-xs mt-auto">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../student-home-dashboard/StudentHomeDashboard.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance-details/AttendanceDetails.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="#calendar" aria-current="page" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments-tracker/AssignmentsTracker.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile-settings/ProfileSettings.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    const schedules = {
+      mon: {
+        title: 'Monday, Dec 7',
+        count: '3 Lectures',
+        items: [
+          { name: 'Computer Networks', meta: 'CS-304 · Dr. Ritu Kulkarni · Room CS-108', time: '09:30 AM', dur: '60 min' },
+          { name: 'Operating Systems', meta: 'CS-302 · Dr. Vikram Mehta · Room CS-201', time: '11:15 AM', dur: '60 min' },
+          { name: 'Data Structures & Algorithms', meta: 'CS-301 · Prof. Ananya Sharma · Room CS-304', time: '02:00 PM', dur: '60 min' },
+        ],
+      },
+      tue: {
+        title: 'Tuesday, Dec 8',
+        count: '3 Lectures',
+        items: [
+          { name: 'Data Structures & Algorithms', meta: 'CS-301 · Prof. Ananya Sharma · Room CS-304', time: '09:30 AM – 10:30 AM', dur: '60 min', upNext: true },
+          { name: 'Operating Systems', meta: 'CS-302 · Dr. Vikram Mehta · Room CS-201', time: '11:15 AM', dur: '60 min' },
+          { name: 'Database Management Systems', meta: 'CS-303 · Prof. Priya Nair · Lab B-104', time: '02:00 PM', dur: '90 min' },
+        ],
+      },
+      wed: {
+        title: 'Wednesday, Dec 9',
+        count: '2 Lectures',
+        items: [
+          { name: 'Computer Networks', meta: 'CS-304 · Dr. Ritu Kulkarni · Room CS-108', time: '10:30 AM', dur: '60 min' },
+          { name: 'DSA Coding Lab', meta: 'CS-301 · Prof. Ananya Sharma · Lab A-202', time: '01:30 PM', dur: '120 min' },
+        ],
+      },
+      thu: {
+        title: 'Thursday, Dec 10',
+        count: '3 Lectures',
+        items: [
+          { name: 'Database Management Systems', meta: 'CS-303 · Prof. Priya Nair · Room CS-205', time: '09:30 AM', dur: '60 min' },
+          { name: 'Operating Systems Lab', meta: 'CS-302 · Dr. Vikram Mehta · Lab B-101', time: '11:15 AM', dur: '90 min' },
+          { name: 'Computer Networks', meta: 'CS-304 · Dr. Ritu Kulkarni · Room CS-108', time: '03:00 PM', dur: '60 min' },
+        ],
+      },
+      fri: {
+        title: 'Friday, Dec 11',
+        count: '2 Lectures',
+        items: [
+          { name: 'Data Structures & Algorithms', meta: 'CS-301 · Prof. Ananya Sharma · Room CS-304', time: '09:30 AM', dur: '60 min' },
+          { name: 'Database Management Systems', meta: 'CS-303 · Prof. Priya Nair · Room CS-205', time: '11:15 AM', dur: '60 min' },
+        ],
+      },
+      sat: {
+        title: 'Saturday, Dec 12',
+        count: '1 Session',
+        items: [
+          { name: 'Project & Hackathon Mentoring', meta: 'CSE Dept · Innovation Lab 1', time: '10:00 AM', dur: '120 min' },
+        ],
+      },
+    };
+
+    function selectDay(tabEl, dayKey) {
+      document.querySelectorAll('.day-tab').forEach((tab) => {
+        tab.classList.remove('bg-primary', 'text-on-primary');
+        tab.classList.add('text-on-surface-variant');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      tabEl.classList.remove('text-on-surface-variant');
+      tabEl.classList.add('bg-primary', 'text-on-primary');
+      tabEl.setAttribute('aria-selected', 'true');
+
+      const data = schedules[dayKey];
+      if (!data) return;
+      document.getElementById('day-schedule-heading').textContent = data.title;
+      document.getElementById('day-class-count').textContent = data.count;
+
+      const container = document.getElementById('schedule-container');
+      container.innerHTML = data.items.map((item) => {
+        if (item.upNext) {
+          return `
+            <article data-component-id="card-elevated-highlighted" data-component-type="card" data-component-variant="highlighted" class="p-md rounded-md bg-surface-container border border-primary shadow-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Up Next</span>
+                <span class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">${item.time}</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">${item.name}</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${item.meta}</p>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">${item.name}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${item.meta}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">${item.time}</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">${item.dur}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+
+
+</body></html>

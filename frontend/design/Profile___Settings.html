@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-md pb-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Profile &amp; Settings
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Account &amp; Preferences
+          </p>
+        </div>
+      </div>
+
+      <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Edit Profile" onclick="showToast(&#39;Profile editing enabled&#39;)" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-accent transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-sm flex flex-col gap-lg pb-lg">
+
+      <!-- 1. Student Identity Card -->
+      <section aria-labelledby="identity-heading">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant shadow-sm flex flex-col gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary bg-surface-container-high shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSDon_W-SGHZ-yj00jdbCY0Z9lQaSNOFRcQtGi8sdQv_7HWGBCJq6sik3-uYw3qIrLpmDp-tOiO7KVqLqcneuBved4Ia4a529mpH6YdicLUAkwZ1_zTukAEHHxoh_NKY0lLba7Nc6vxAiqW4nJn4ud99dRehP99JR9ECN31ipS4pVzHAMdolgPh7KWPcEKBsTdZFhdn-FvhZU8en2A3ELsy7-Wlhxquwactuu3EVRLocVtdwom" alt="Rahul Verma" class="w-full h-full object-cover" data-stitch-original-src="85e0b8b7715e262c===../../images/avatar_rahul.jpg">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <h2 id="identity-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">
+                Rahul Verma
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                B.Tech CSE · Sem 5 · 22CS1048
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                rahul.verma@smartedu.edu.in
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm pt-sm border-t border-outline-variant">
+            <div class="p-sm rounded bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Attendance</span>
+              <span class="font-label text-label-lg text-on-primary-container tabular-nums" data-design-text-token="label-lg">82%</span>
+            </div>
+            <div class="p-sm rounded bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">CGPA</span>
+              <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">8.6</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Academic & Account -->
+      <section aria-labelledby="account-heading" class="flex flex-col gap-sm">
+        <h2 id="account-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Account
+        </h2>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant divide-y divide-outline-variant">
+          <a href="../digital-student-id/DigitalStudentID.html" class="w-full min-h-[56px] px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-t-md">
+            <div class="flex items-center gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <i data-lucide="id-card" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Digital Student ID</span>
+                <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Library &amp; campus gate pass</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </a>
+
+          <a href="../academic-details/AcademicDetails.html" class="w-full min-h-[56px] px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div class="flex items-center gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <i data-lucide="graduation-cap" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Academic Details</span>
+                <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Semester 5 · Section A</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </a>
+
+          <button type="button" onclick="showToast(&#39;Password reset link sent to campus email&#39;)" class="w-full min-h-[56px] px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-b-md">
+            <div class="flex items-center gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Security &amp; Password</span>
+                <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Last updated 30 days ago</span>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2b. Biometric Security -->
+      <section aria-labelledby="biometrics-heading" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="biometrics-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Biometric Security
+          </h2>
+          <a href="../biometric-verification/BiometricVerification.html" class="font-label text-label-sm text-accent hover:text-on-accent-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <span data-design-text-token="label-sm">Verify Now</span>
+          </a>
+        </div>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant divide-y divide-outline-variant">
+          <!-- Face ID Toggle -->
+          <div class="min-h-[56px] px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-surface-container-high text-accent flex items-center justify-center shrink-0">
+                <i data-lucide="scan-face" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Face ID Login</span>
+                <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unlock SMARTEDU with facial recognition</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Face ID Login" onclick="toggleSwitch(this, &#39;Face ID Login&#39;)" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="switch-knob inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Fingerprint Toggle -->
+          <div class="min-h-[56px] px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <div class="w-9 h-9 rounded-sm bg-surface-container-high text-accent flex items-center justify-center shrink-0">
+                <i data-lucide="fingerprint" class="w-4 h-4" aria-hidden="true"></i>
+              </div>
+              <div>
+                <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Fingerprint Login</span>
+                <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Use device fingerprint sensor for sign-in</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Fingerprint Login" onclick="toggleSwitch(this, &#39;Fingerprint Login&#39;)" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="switch-knob inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Notification Preferences -->
+      <section aria-labelledby="preferences-heading" class="flex flex-col gap-sm">
+        <h2 id="preferences-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Notifications &amp; Alerts
+        </h2>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant divide-y divide-outline-variant">
+          <!-- Toggle 1 -->
+          <div class="min-h-[56px] px-md py-sm flex items-center justify-between gap-sm">
+            <div>
+              <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Class Reminders</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">15 min before lecture starts</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Class Reminders" onclick="toggleSwitch(this, &#39;Class Reminders&#39;)" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="switch-knob inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Toggle 2 -->
+          <div class="min-h-[56px] px-md py-sm flex items-center justify-between gap-sm">
+            <div>
+              <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Attendance Alerts</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Warn when subject drops below 75%</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Attendance Alerts" onclick="toggleSwitch(this, &#39;Attendance Alerts&#39;)" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="switch-knob inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Toggle 3 -->
+          <div class="min-h-[56px] px-md py-sm flex items-center justify-between gap-sm">
+            <div>
+              <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">Assignment Deadlines</span>
+              <span class="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">24h reminder before submission</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle Assignment Deadlines" onclick="toggleSwitch(this, &#39;Assignment Deadlines&#39;)" class="switch-btn relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-surface-container-highest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span class="switch-knob inline-block h-5 w-5 translate-x-1 rounded-full bg-surface-container shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Support -->
+      <section aria-labelledby="support-heading" class="flex flex-col gap-sm">
+        <h2 id="support-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Support
+        </h2>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant divide-y divide-outline-variant">
+          <button type="button" onclick="showToast(&#39;Campus Help Desk: helpdesk@smartedu.edu.in&#39;)" class="w-full min-h-[52px] px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-t-md">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Help &amp; Campus Desk</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+          </button>
+
+          <div class="min-h-[52px] px-md py-sm flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">App Version</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">SMARTEDU v2.4.0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Isolated Destructive Action -->
+      <section aria-label="Session Actions">
+        <a href="../login/Login.html" class="w-full min-h-[48px] px-md py-sm rounded-md bg-error-container text-on-error-container border border-outline-variant font-label text-label-lg flex items-center justify-center gap-sm transition-colors duration-state-change hover:bg-error-container/80 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Log Out</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+    <!-- Bottom Navigation Bar (Profile Active) -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 w-full z-30 bg-surface-container border-t border-outline-variant px-sm py-xs mt-auto">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../student-home-dashboard/StudentHomeDashboard.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance-details/AttendanceDetails.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="../academic-calendar/AcademicCalendar.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments-tracker/AssignmentsTracker.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" aria-current="page" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function toggleSwitch(btn, label) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const knob = btn.querySelector('.switch-knob');
+      if (isChecked) {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-primary');
+        btn.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-6', 'bg-on-primary');
+        knob.classList.add('translate-x-1', 'bg-surface-container');
+        showToast(label + ' turned off');
+      } else {
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.remove('bg-surface-container-highest');
+        btn.classList.add('bg-primary');
+        knob.classList.remove('translate-x-1', 'bg-surface-container');
+        knob.classList.add('translate-x-6', 'bg-on-primary');
+        showToast(label + ' turned on');
+      }
+    }
+  </script>
+
+
+</body></html>

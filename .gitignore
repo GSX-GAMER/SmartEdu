@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Environment & Secrets (keep .env.example committed, ignore real .env)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database & uploaded files
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+backend/uploads/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

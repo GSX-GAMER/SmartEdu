@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Academic Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); selectDate(8); });</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-page-margin py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" aria-label="Back to Home Dashboard" class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Academic Calendar
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            December 2026 · Sem 5
+          </p>
+        </div>
+      </div>
+
+      <a href="../weekly-timetable/WeeklyTimetable.html" class="min-h-[36px] px-sm py-xs rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-accent hover:bg-surface-container-high inline-flex items-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+        <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        <span data-design-text-token="label-sm">Timetable</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-md pb-24 flex flex-col gap-lg">
+
+      <!-- 1. Month Calendar Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section aria-labelledby="month-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant shadow-sm flex flex-col gap-md">
+        <!-- Month Controls -->
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="month-heading" class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">
+            December 2026
+          </h2>
+          <div class="flex items-center gap-xs">
+            <button type="button" onclick="selectDate(8)" class="min-h-[32px] px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-accent hover:bg-surface-container-highest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-sm">Today</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-xs text-center">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">S</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">M</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">T</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">W</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">T</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">F</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">S</span>
+        </div>
+
+        <!-- Month Grid (Dec 1, 2026 = Tuesday) -->
+        <div class="grid grid-cols-7 gap-xs text-center" role="grid" aria-label="December 2026">
+          <!-- Prev Month -->
+          <span class="min-h-[40px] flex items-center justify-center font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">29</span>
+          <span class="min-h-[40px] flex items-center justify-center font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">30</span>
+
+          <!-- Dec 1 - 5 -->
+          <button type="button" onclick="selectDate(1)" data-day="1" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">1</button>
+          <button type="button" onclick="selectDate(2)" data-day="2" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">2</button>
+          <button type="button" onclick="selectDate(3)" data-day="3" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">3</button>
+          <button type="button" onclick="selectDate(4)" data-day="4" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">4</button>
+          <button type="button" onclick="selectDate(5)" data-day="5" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">5</button>
+
+          <!-- Dec 6 - 12 -->
+          <button type="button" onclick="selectDate(6)" data-day="6" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">6</button>
+          <button type="button" onclick="selectDate(7)" data-day="7" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">7</button>
+          <button type="button" onclick="selectDate(8)" data-day="8" class="cal-day min-h-[40px] rounded-sm bg-primary text-on-primary flex flex-col items-center justify-center gap-0.5 font-label text-label-md tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>8</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-on-primary" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(9)" data-day="9" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>9</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(10)" data-day="10" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>10</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(11)" data-day="11" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">11</button>
+          <button type="button" onclick="selectDate(12)" data-day="12" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">12</button>
+
+          <!-- Dec 13 - 19 -->
+          <button type="button" onclick="selectDate(13)" data-day="13" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">13</button>
+          <button type="button" onclick="selectDate(14)" data-day="14" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>14</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(15)" data-day="15" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">15</button>
+          <button type="button" onclick="selectDate(16)" data-day="16" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>16</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(17)" data-day="17" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">17</button>
+          <button type="button" onclick="selectDate(18)" data-day="18" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>18</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(19)" data-day="19" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">19</button>
+
+          <!-- Dec 20 - 26 -->
+          <button type="button" onclick="selectDate(20)" data-day="20" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">20</button>
+          <button type="button" onclick="selectDate(21)" data-day="21" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">21</button>
+          <button type="button" onclick="selectDate(22)" data-day="22" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">22</button>
+          <button type="button" onclick="selectDate(23)" data-day="23" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">23</button>
+          <button type="button" onclick="selectDate(24)" data-day="24" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">24</button>
+          <button type="button" onclick="selectDate(25)" data-day="25" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span>25</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          </button>
+          <button type="button" onclick="selectDate(26)" data-day="26" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">26</button>
+
+          <!-- Dec 27 - 31 + Jan 1-2 -->
+          <button type="button" onclick="selectDate(27)" data-day="27" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface-variant hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">27</button>
+          <button type="button" onclick="selectDate(28)" data-day="28" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">28</button>
+          <button type="button" onclick="selectDate(29)" data-day="29" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">29</button>
+          <button type="button" onclick="selectDate(30)" data-day="30" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">30</button>
+          <button type="button" onclick="selectDate(31)" data-day="31" class="cal-day min-h-[40px] rounded-sm flex flex-col items-center justify-center gap-0.5 font-label text-label-md text-on-surface hover:bg-surface-container-high tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">31</button>
+          <span class="min-h-[40px] flex items-center justify-center font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1</span>
+          <span class="min-h-[40px] flex items-center justify-center font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm flex-wrap">
+          <div class="inline-flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Deadline</span>
+          </div>
+          <div class="inline-flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Exam</span>
+          </div>
+          <div class="inline-flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lab / Event</span>
+          </div>
+          <div class="inline-flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Holiday</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Selected Date Agenda -->
+      <section aria-labelledby="agenda-heading" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <h2 id="agenda-heading" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">
+              Tuesday, Dec 8
+            </h2>
+            <span id="agenda-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 Events</span>
+          </div>
+          <button type="button" onclick="toggleAddEventForm()" class="min-h-[32px] px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm inline-flex items-center gap-xs transition-colors duration-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="plus" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Add Reminder</span>
+          </button>
+        </div>
+
+        <!-- Inline Add Reminder Form (hidden by default) -->
+        <form id="add-event-form" onsubmit="handleAddEvent(event)" class="hidden p-md rounded-md bg-surface-container border border-accent flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">New Reminder</span>
+            <button type="button" onclick="toggleAddEventForm(false)" aria-label="Close reminder form" class="w-7 h-7 rounded-sm text-on-surface-variant hover:text-on-surface inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+          <input id="event-title-input" type="text" required placeholder="e.g., Library Book Return" class="w-full min-h-[40px] px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent">
+          <div class="grid grid-cols-2 gap-sm">
+            <input id="event-time-input" type="text" value="05:00 PM" required placeholder="Time" class="w-full min-h-[40px] px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-body text-body-sm text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-accent">
+            <input id="event-meta-input" type="text" value="Personal Study Reminder" required placeholder="Location or note" class="w-full min-h-[40px] px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-body text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-accent">
+          </div>
+          <button type="submit" class="w-full min-h-[40px] px-md py-xs rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span data-design-text-token="label-md">Save Reminder</span>
+          </button>
+        </form>
+
+        <div id="agenda-list" class="flex flex-col gap-sm">
+          <div class="p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm">
+            <div class="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Operating Systems Lecture</span>
+                <span class="font-label text-label-sm text-accent tabular-nums" data-design-text-token="label-sm">09:30 AM</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Block A · Room 204 · Dr. R. Kapoor
+              </p>
+            </div>
+          </div>
+
+          <div class="p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm">
+            <div class="w-10 h-10 rounded-sm bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <i data-lucide="code-2" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Database Systems Lab</span>
+                <span class="font-label text-label-sm text-accent tabular-nums" data-design-text-token="label-sm">02:00 PM</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Lab Wing · Workstation 14
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Upcoming Milestones -->
+      <section aria-labelledby="milestones-heading" class="flex flex-col gap-sm">
+        <h2 id="milestones-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+          Upcoming Milestones
+        </h2>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant divide-y divide-outline-variant">
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div>
+              <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">DBMS ER-Diagram Submission</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Wed, Dec 9 · 11:59 PM</span>
+            </div>
+            <span class="px-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Deadline</span>
+          </div>
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div>
+              <span class="block font-label text-label-md text-on-surface" data-design-text-token="label-md">End-Sem Mid-Term Practical</span>
+              <span class="block font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Mon, Dec 14 · 10:00 AM</span>
+            </div>
+            <span class="px-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Exam</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Calendar Active) -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 w-full z-30 bg-surface-container border-t border-outline-variant px-sm py-xs mt-auto">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../student-home-dashboard/StudentHomeDashboard.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance-details/AttendanceDetails.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="#calendar" aria-current="page" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments-tracker/AssignmentsTracker.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile-settings/ProfileSettings.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    const AGENDA_EVENTS = {
+      8: {
+        label: 'Tuesday, Dec 8',
+        items: [
+          { title: 'Operating Systems Lecture', time: '09:30 AM', meta: 'Block A · Room 204 · Dr. R. Kapoor', tone: 'primary' },
+          { title: 'Database Systems Lab', time: '02:00 PM', meta: 'Lab Wing · Workstation 14', tone: 'accent' }
+        ]
+      },
+      9: {
+        label: 'Wednesday, Dec 9',
+        items: [
+          { title: 'DBMS ER-Diagram Submission', time: '11:59 PM', meta: 'CS302 · Upload PDF in Assignments', tone: 'warning' }
+        ]
+      },
+      10: {
+        label: 'Thursday, Dec 10',
+        items: [
+          { title: 'Computer Networks Lab', time: '02:00 PM', meta: 'Block C · Room 402', tone: 'accent' }
+        ]
+      },
+      14: {
+        label: 'Monday, Dec 14',
+        items: [
+          { title: 'End-Sem Mid-Term Practical', time: '10:00 AM', meta: 'CS301 Operating Systems · Lab 2', tone: 'error' }
+        ]
+      },
+      16: {
+        label: 'Wednesday, Dec 16',
+        items: [
+          { title: 'Database Systems Mid-Term', time: '10:00 AM', meta: 'Exam Hall B · Seat 14', tone: 'error' }
+        ]
+      },
+      18: {
+        label: 'Friday, Dec 18',
+        items: [
+          { title: 'Software Engineering Sprint Review', time: '04:00 PM', meta: 'CS304 · Team Demo', tone: 'warning' }
+        ]
+      },
+      25: {
+        label: 'Friday, Dec 25',
+        items: [
+          { title: 'Campus Holiday', time: 'All Day', meta: 'Classes & labs closed', tone: 'success' }
+        ]
+      }
+    };
+
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    let currentSelectedDay = 8;
+
+    function toggleAddEventForm(forceState) {
+      const form = document.getElementById('add-event-form');
+      if (!form) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
+      form.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        const input = document.getElementById('event-title-input');
+        if (input) input.focus();
+      }
+    }
+
+    function handleAddEvent(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('event-title-input');
+      const timeInput = document.getElementById('event-time-input');
+      const metaInput = document.getElementById('event-meta-input');
+      if (!titleInput || !timeInput || !metaInput) return;
+
+      const title = titleInput.value.trim();
+      const time = timeInput.value.trim() || '05:00 PM';
+      const meta = metaInput.value.trim() || 'Personal Study Reminder';
+      if (!title) return;
+
+      const weekday = WEEKDAYS[new Date(2026, 11, currentSelectedDay).getDay()];
+      if (!AGENDA_EVENTS[currentSelectedDay]) {
+        AGENDA_EVENTS[currentSelectedDay] = { label: `${weekday}, Dec ${currentSelectedDay}`, items: [] };
+      }
+      AGENDA_EVENTS[currentSelectedDay].items.push({ title, time, meta, tone: 'accent' });
+      titleInput.value = '';
+      toggleAddEventForm(false);
+      selectDate(currentSelectedDay);
+    }
+
+    function selectDate(day) {
+      currentSelectedDay = day;
+      document.querySelectorAll('.cal-day').forEach((btn) => {
+        const isSelected = Number(btn.getAttribute('data-day')) === day;
+        if (isSelected) {
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface', 'text-on-surface-variant', 'hover:bg-surface-container-high');
+        } else {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('text-on-surface', 'hover:bg-surface-container-high');
+        }
+      });
+
+      const heading = document.getElementById('agenda-heading');
+      const count = document.getElementById('agenda-count');
+      const list = document.getElementById('agenda-list');
+      if (!heading || !count || !list) return;
+
+      const weekday = WEEKDAYS[new Date(2026, 11, day).getDay()];
+      const entry = AGENDA_EVENTS[day];
+      heading.textContent = entry ? entry.label : `${weekday}, Dec ${day}`;
+
+      if (!entry) {
+        count.textContent = 'No Events';
+        list.innerHTML = `
+          <div class="p-md rounded-md bg-surface-container border border-outline-variant text-center">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Regular class schedule applies. Check Weekly Timetable for lecture hours.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      count.textContent = `${entry.items.length} ${entry.items.length === 1 ? 'Event' : 'Events'}`;
+      list.innerHTML = entry.items.map((item) => {
+        const badgeClass =
+          item.tone === 'error' ? 'bg-error-container text-on-error-container' :
+          item.tone === 'warning' ? 'bg-warning-container text-on-warning-container' :
+          item.tone === 'success' ? 'bg-success-container text-on-success-container' :
+          item.tone === 'accent' ? 'bg-accent-container text-on-accent-container' :
+          'bg-primary-container text-on-primary-container';
+
+        return `
+          <div class="p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm">
+            <div class="w-10 h-10 rounded-sm ${badgeClass} flex items-center justify-center shrink-0">
+              <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">${day}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">${item.title}</span>
+                <span class="font-label text-label-sm text-accent tabular-nums" data-design-text-token="label-sm">${item.time}</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${item.meta}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+
+
+</body></html>

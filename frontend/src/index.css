@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1769E8;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #002D6F;
+  --color-on-primary-container: #D9E2FF;
+
+  --color-accent: #20BCEB;
+  --color-on-accent: #001F29;
+  --color-accent-container: #003545;
+  --color-on-accent-container: #BCE9FF;
+
+  --color-surface: #0B1630;
+  --color-surface-container: #142544;
+  --color-surface-container-high: #1C3159;
+  --color-surface-container-highest: #25304B;
+  --color-on-surface: #FFFFFF;
+  --color-on-surface-variant: #A0AACC;
+
+  --color-outline: #3C4662;
+  --color-outline-variant: #25304B;
+
+  --color-success: #26C289;
+  --color-on-success: #002113;
+  --color-success-container: #003824;
+  --color-on-success-container: #6FFBBE;
+
+  --color-warning: #EE9800;
+  --color-on-warning: #2A1700;
+  --color-warning-container: #472A00;
+  --color-on-warning-container: #FFDDB8;
+
+  --color-error: #FF5451;
+  --color-on-error: #410004;
+  --color-error-container: #68000A;
+  --color-on-error-container: #FFDAD7;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  :root[data-theme="light"] {
+    --color-primary: #1769E8;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #DBE9FF;
+    --color-on-primary-container: #0B3A8C;
+
+    --color-accent: #0E9BC7;
+    --color-on-accent: #FFFFFF;
+    --color-accent-container: #D8F4FD;
+    --color-on-accent-container: #004E66;
+
+    --color-surface: #F4F7FC;
+    --color-surface-container: #FFFFFF;
+    --color-surface-container-high: #EBF1FA;
+    --color-surface-container-highest: #DCE5F4;
+    --color-on-surface: #0B1630;
+    --color-on-surface-variant: #4B5B78;
+
+    --color-outline: #B8C6DF;
+    --color-outline-variant: #D5E0F2;
+
+    --color-success: #169C6B;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #D8F7EB;
+    --color-on-success-container: #05583B;
+
+    --color-warning: #C97A00;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FFF0D4;
+    --color-on-warning-container: #6E4100;
+
+    --color-error: #D93836;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FFE1E0;
+    --color-on-error-container: #7E1315;
+  }
+
+  html,
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.text-display-sm {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+  font-weight: 600;
+}
+
+.text-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+}

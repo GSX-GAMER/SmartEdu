@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-page-margin py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" aria-label="Back to Home Dashboard" class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Notifications
+          </h1>
+          <p id="unread-subtitle" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            2 unread updates
+          </p>
+        </div>
+      </div>
+
+      <button type="button" onclick="markAllRead()" class="min-h-[36px] px-sm py-xs rounded-sm font-label text-label-sm text-accent hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span data-design-text-token="label-sm">Mark all read</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-md pb-24 flex flex-col gap-md">
+
+      <!-- Filter Pills -->
+      <div role="tablist" aria-label="Notification filters" class="flex items-center gap-xs">
+        <button type="button" role="tab" aria-selected="true" onclick="filterNotifications(&#39;all&#39;, this)" class="filter-tab min-h-[36px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-sm">All</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterNotifications(&#39;unread&#39;, this)" class="filter-tab min-h-[36px] px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-sm">Unread</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterNotifications(&#39;academic&#39;, this)" class="filter-tab min-h-[36px] px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-sm">Academic</span>
+        </button>
+      </div>
+
+      <!-- Notifications List -->
+      <section aria-label="Recent notifications" class="flex flex-col gap-sm" id="notifications-list">
+
+        <!-- Unread 1: Attendance -->
+        <a href="../attendance-details/AttendanceDetails.html" data-unread="true" data-category="academic" class="notif-card p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <div class="w-10 h-10 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Attendance Reminder</span>
+              <span class="unread-dot w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Database Systems (CS302) is at 76%. Attend the next 2 lectures to stay above 75%.
+            </p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">18 mins ago</span>
+          </div>
+        </a>
+
+        <!-- Unread 2: Assignment -->
+        <a href="../assignments-tracker/AssignmentsTracker.html" data-unread="true" data-category="academic" class="notif-card p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <div class="w-10 h-10 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Assignment Graded</span>
+              <span class="unread-dot w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Operating Systems Lab 4 scored 19/20. Feedback is available in Study Hub.
+            </p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 hours ago</span>
+          </div>
+        </a>
+
+        <!-- Read 3: Timetable -->
+        <a href="../weekly-timetable/WeeklyTimetable.html" data-unread="false" data-category="academic" class="notif-card p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <div class="w-10 h-10 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-clock" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Lab Room Updated</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Computer Networks Lab on Thursday moved to Block C · Room 402 at 2:00 PM.
+            </p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday</span>
+          </div>
+        </a>
+
+        <!-- Read 4: Library / ID -->
+        <a href="../digital-student-id/DigitalStudentID.html" data-unread="false" data-category="campus" class="notif-card p-md rounded-md bg-surface-container border border-outline-variant flex items-start gap-sm transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <div class="w-10 h-10 rounded-sm bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+            <i data-lucide="book-marked" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Central Library Notice</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              &#34;Designing Data-Intensive Applications&#34; is due for return in 3 days.
+            </p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2 days ago</span>
+          </div>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 w-full z-30 bg-surface-container border-t border-outline-variant px-sm py-xs mt-auto">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../student-home-dashboard/StudentHomeDashboard.html" aria-current="page" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../attendance-details/AttendanceDetails.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Attendance</span>
+          </a>
+        </li>
+        <li>
+          <a href="../academic-calendar/AcademicCalendar.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="calendar" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../assignments-tracker/AssignmentsTracker.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile-settings/ProfileSettings.html" class="nav-item min-h-[48px] flex flex-col items-center justify-center gap-xs rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function markAllRead() {
+      document.querySelectorAll('.notif-card').forEach((card) => {
+        card.setAttribute('data-unread', 'false');
+        const dot = card.querySelector('.unread-dot');
+        if (dot) dot.classList.add('hidden');
+      });
+      const sub = document.getElementById('unread-subtitle');
+      if (sub) sub.textContent = 'All caught up';
+      showToast('All notifications marked as read');
+    }
+
+    function filterNotifications(filter, activeBtn) {
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const isActive = btn === activeBtn;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'filter-tab min-h-[36px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+          : 'filter-tab min-h-[36px] px-md py-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+      });
+
+      document.querySelectorAll('.notif-card').forEach((card) => {
+        const isUnread = card.getAttribute('data-unread') === 'true';
+        const cat = card.getAttribute('data-category');
+        const show =
+          filter === 'all' ||
+          (filter === 'unread' && isUnread) ||
+          (filter === 'academic' && cat === 'academic');
+        card.classList.toggle('hidden', !show);
+      });
+    }
+  </script>
+
+
+</body></html>

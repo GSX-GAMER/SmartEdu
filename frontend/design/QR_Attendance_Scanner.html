@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — QR Attendance Scanner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Task Flow Header (Back button, no root tabs) -->
+    <header class="px-page-margin pt-md pb-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../student-home-dashboard/StudentHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <i data-lucide="arrow-left" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Scan Attendance
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Align classroom QR inside frame
+          </p>
+        </div>
+      </div>
+
+      <button type="button" id="flash-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle Flashlight" aria-pressed="false" onclick="toggleFlash(this)" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-sm flex flex-col gap-md pb-lg">
+
+      <!-- 1. Active Session Context Card -->
+      <section aria-labelledby="session-heading">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-sm">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span class="font-label text-label-sm text-on-primary-container uppercase" data-design-text-token="label-sm">
+              Active Session
+            </span>
+            <h2 id="session-heading" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Data Structures &amp; Algorithms
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+              Room CS-304 · Prof. Ananya Sharma
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">
+            09:30 AM
+          </span>
+        </article>
+      </section>
+
+      <!-- 2. QR Camera Viewfinder -->
+      <section aria-label="QR Code Viewfinder">
+        <div id="scanner-card" class="p-md rounded-lg bg-surface-container border border-outline-variant shadow-sm flex flex-col items-center gap-md">
+          <!-- Viewfinder Box -->
+          <div class="relative w-full aspect-square max-w-[272px] rounded-md bg-surface border border-outline-variant flex items-center justify-center overflow-hidden">
+            <!-- Corner Brackets -->
+            <div class="absolute top-md left-md w-8 h-8 border-t-4 border-l-4 border-accent rounded-tl-sm"></div>
+            <div class="absolute top-md right-md w-8 h-8 border-t-4 border-r-4 border-accent rounded-tr-sm"></div>
+            <div class="absolute bottom-md left-md w-8 h-8 border-b-4 border-l-4 border-accent rounded-bl-sm"></div>
+            <div class="absolute bottom-md right-md w-8 h-8 border-b-4 border-r-4 border-accent rounded-br-sm"></div>
+
+            <!-- Subtle Target Guide -->
+            <div id="viewfinder-idle" class="flex flex-col items-center gap-sm text-center px-md">
+              <div class="w-16 h-16 rounded-md border border-on-surface/25 bg-on-surface/10 flex items-center justify-center text-on-surface">
+                <i data-lucide="qr-code" class="w-8 h-8" aria-hidden="true"></i>
+              </div>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                Point camera at faculty screen
+              </span>
+            </div>
+
+            <!-- Verified Confirmation State (hidden by default) -->
+            <div id="viewfinder-verified" class="hidden flex-col items-center gap-sm text-center px-md">
+              <div class="w-16 h-16 rounded-full bg-success text-on-success flex items-center justify-center">
+                <i data-lucide="check" class="w-8 h-8" aria-hidden="true"></i>
+              </div>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Attendance Marked
+              </span>
+              <span class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">
+                Present · 09:32 AM
+              </span>
+            </div>
+          </div>
+
+          <!-- Primary Scan Action -->
+          <button type="button" id="scan-action-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" onclick="simulateScan()" class="w-full min-h-[48px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="scan-line" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Verify QR Attendance</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Manual Session Code Fallback -->
+      <section aria-labelledby="manual-code-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-md bg-surface-container border border-outline-variant flex flex-col gap-sm">
+          <div class="flex flex-col gap-xs">
+            <h2 id="manual-code-heading" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Enter 6-Digit Session Code
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Use the code displayed below the QR if your camera is unavailable.
+            </p>
+          </div>
+
+          <form onsubmit="verifyManualCode(event)" class="flex items-center gap-sm">
+            <label for="session-code" class="sr-only">6-digit session code</label>
+            <input id="session-code" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910" class="flex-1 min-h-[44px] px-md py-sm rounded bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface placeholder:text-on-surface-variant tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change hover:bg-primary/90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shrink-0">
+              <span data-design-text-token="label-md">Verify</span>
+            </button>
+          </form>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2400);
+    }
+
+    function toggleFlash(btn) {
+      const active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', active ? 'false' : 'true');
+      btn.classList.toggle('text-primary', !active);
+      btn.classList.toggle('bg-primary-container', !active);
+      showToast(active ? 'Flashlight off' : 'Flashlight on');
+    }
+
+    function markVerified() {
+      const idle = document.getElementById('viewfinder-idle');
+      const verified = document.getElementById('viewfinder-verified');
+      const btn = document.getElementById('scan-action-btn');
+      if (idle && verified && btn) {
+        idle.classList.add('hidden');
+        verified.classList.remove('hidden');
+        verified.classList.add('flex');
+        btn.disabled = true;
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-success-container', 'text-on-success-container', 'cursor-default');
+        btn.querySelector('span').textContent = 'Present · Recorded (42 / 51)';
+      }
+      showToast('Attendance verified for CS-301');
+    }
+
+    function simulateScan() {
+      markVerified();
+    }
+
+    function verifyManualCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('session-code');
+      const val = (input && input.value || '').trim();
+      if (val.length < 4) {
+        showToast('Enter the 6-digit code shown in class');
+        return;
+      }
+      markVerified();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTEDU — Biometric Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a8ee25cc5ae3ffc4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#002D6F',
+        'on-primary-container': '#D9E2FF',
+        'accent': '#20BCEB',
+        'on-accent': '#001F29',
+        'accent-container': '#003545',
+        'on-accent-container': '#BCE9FF',
+        'surface': '#0B1630',
+        'surface-container': '#142544',
+        'surface-container-high': '#1C3159',
+        'surface-container-highest': '#25304B',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A0AACC',
+        'outline': '#3C4662',
+        'outline-variant': '#25304B',
+        'success': '#26C289',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'error': '#FF5451',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-sm-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); initMethodFromQuery(); });</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface px-page-margin pt-lg pb-24 flex flex-col justify-between gap-lg relative">
+
+    <!-- Contextual Top Bar -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../login/Login.html" class="min-h-[44px] inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-md">Back to Sign In</span>
+      </a>
+
+      <div class="inline-flex items-center gap-xs px-sm py-1 rounded-full bg-surface-container border border-outline-variant">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">SMARTEDU ID</span>
+      </div>
+    </header>
+
+    <!-- Main Biometric Verification Card -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- COMPONENT: card-elevated -->
+      <section aria-labelledby="biometric-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-lg rounded-md bg-surface-container border border-outline-variant shadow-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-xs text-center">
+          <h1 id="biometric-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Biometric Verification
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Confirm your identity for Rahul Verma (CS-2026-0412).
+          </p>
+        </div>
+
+        <!-- Method Switcher -->
+        <div role="tablist" aria-label="Biometric verification method" class="grid grid-cols-2 gap-xs p-1 rounded-sm bg-surface-container-high border border-outline-variant">
+          <button type="button" id="tab-face" role="tab" aria-selected="true" aria-controls="panel-face" onclick="switchMethod(&#39;face&#39;)" class="min-h-[40px] px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="scan-face" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Face ID</span>
+          </button>
+          <button type="button" id="tab-fingerprint" role="tab" aria-selected="false" aria-controls="panel-fingerprint" onclick="switchMethod(&#39;fingerprint&#39;)" class="min-h-[40px] px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="fingerprint" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Fingerprint</span>
+          </button>
+        </div>
+
+        <!-- Face ID Panel -->
+        <div id="panel-face" role="tabpanel" aria-labelledby="tab-face" class="flex flex-col items-center gap-md pt-xs">
+          <div id="face-ring" class="w-36 h-36 rounded-md bg-surface-container-high border-2 border-accent flex flex-col items-center justify-center gap-xs relative">
+            <i id="face-icon" data-lucide="scan-face" class="w-16 h-16 text-accent" aria-hidden="true"></i>
+            <span id="face-badge" class="px-sm py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
+              Ready
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-xs text-center max-w-prose">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Face ID Recognition
+            </h2>
+            <p id="face-instruction" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Position your face inside the frame in steady lighting to unlock your student account.
+            </p>
+          </div>
+
+          <button type="button" id="btn-verify-face" onclick="runVerification(&#39;face&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="scan-face" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Verify with Face ID</span>
+          </button>
+        </div>
+
+        <!-- Fingerprint Panel -->
+        <div id="panel-fingerprint" role="tabpanel" aria-labelledby="tab-fingerprint" class="hidden flex flex-col items-center gap-md pt-xs">
+          <div id="fingerprint-ring" class="w-36 h-36 rounded-full bg-surface-container-high border-2 border-accent flex flex-col items-center justify-center gap-xs relative">
+            <i id="fingerprint-icon" data-lucide="fingerprint" class="w-16 h-16 text-accent" aria-hidden="true"></i>
+            <span id="fingerprint-badge" class="px-sm py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
+              Sensor Active
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-xs text-center max-w-prose">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Fingerprint Sensor
+            </h2>
+            <p id="fingerprint-instruction" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Place your registered finger firmly on the biometric sensor to complete verification.
+            </p>
+          </div>
+
+          <button type="button" id="btn-verify-fingerprint" onclick="runVerification(&#39;fingerprint&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <i data-lucide="fingerprint" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Scan Fingerprint</span>
+          </button>
+        </div>
+
+        <!-- Fallback Action -->
+        <div class="pt-xs border-t border-outline-variant flex items-center justify-between gap-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Device sensor unavailable?
+          </span>
+          <a href="../login/Login.html" class="font-label text-label-sm text-accent hover:text-on-accent-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <span data-design-text-token="label-sm">Use Password</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Security Note Footer -->
+    <footer class="text-center">
+      <p class="font-body text-body-sm text-on-surface-variant inline-flex items-center justify-center gap-xs" data-design-text-token="body-sm">
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-accent" aria-hidden="true"></i>
+        <span>Biometric data stays encrypted on your device</span>
+      </p>
+    </footer>
+
+    <!-- Toast Feedback -->
+    <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[358px] w-max px-md py-sm rounded-full bg-surface-container-highest border border-outline text-on-surface shadow-md font-label text-label-md">
+      <span id="toast-message" data-design-text-token="label-md"></span>
+    </div>
+
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function switchMethod(method) {
+      const faceTab = document.getElementById('tab-face');
+      const fpTab = document.getElementById('tab-fingerprint');
+      const facePanel = document.getElementById('panel-face');
+      const fpPanel = document.getElementById('panel-fingerprint');
+      if (!faceTab || !fpTab || !facePanel || !fpPanel) return;
+
+      const isFace = method === 'face';
+      faceTab.setAttribute('aria-selected', String(isFace));
+      fpTab.setAttribute('aria-selected', String(!isFace));
+
+      faceTab.className = isFace
+        ? 'min-h-[40px] px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+        : 'min-h-[40px] px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
+      fpTab.className = !isFace
+        ? 'min-h-[40px] px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+        : 'min-h-[40px] px-sm py-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
+      facePanel.classList.toggle('hidden', !isFace);
+      fpPanel.classList.toggle('hidden', isFace);
+    }
+
+    function initMethodFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const method = params.get('method');
+      if (method === 'fingerprint') {
+        switchMethod('fingerprint');
+      } else {
+        switchMethod('face');
+      }
+    }
+
+    function runVerification(method) {
+      const isFace = method === 'face';
+      const ring = document.getElementById(isFace ? 'face-ring' : 'fingerprint-ring');
+      const icon = document.getElementById(isFace ? 'face-icon' : 'fingerprint-icon');
+      const badge = document.getElementById(isFace ? 'face-badge' : 'fingerprint-badge');
+      const btn = document.getElementById(isFace ? 'btn-verify-face' : 'btn-verify-fingerprint');
+
+      if (!ring || !badge || !btn) return;
+      btn.disabled = true;
+      badge.textContent = isFace ? 'Scanning Face...' : 'Reading Print...';
+
+      setTimeout(() => {
+        ring.classList.remove('border-accent');
+        ring.classList.add('border-success');
+        if (icon) {
+          icon.classList.remove('text-accent');
+          icon.classList.add('text-success');
+        }
+        badge.className = 'px-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        badge.textContent = isFace ? 'Face ID Verified' : 'Fingerprint Verified';
+        showToast(isFace ? 'Face ID verified — signing in' : 'Fingerprint verified — signing in');
+
+        setTimeout(() => {
+          window.location.href = '../student-home-dashboard/StudentHomeDashboard.html';
+        }, 700);
+      }, 650);
+    }
+  </script>
+
+
+</body></html>

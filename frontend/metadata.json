@@ -1,0 +1,6 @@
+{
+  "name": "SMARTEDU",
+  "description": "Smart College Education Platform for student attendance tracking, QR check-in, weekly timetable, academic calendar, study hub, assignments, and digital student ID.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
